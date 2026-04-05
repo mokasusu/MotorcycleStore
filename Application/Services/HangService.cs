@@ -1,8 +1,9 @@
-	// HangService: Service layer for Hang (Product) business logic
+// HangService: Service layer for Hang (Product) business logic
 using System;
 using System.Collections.Generic;
 using Quan_ly_ban_xe_may_2025.Domain.Entities;
 using Quan_ly_ban_xe_may_2025.Infrastructure.Repositories;
+using Quan_ly_ban_xe_may_2025.Infrastructure.Database;
 
 namespace Quan_ly_ban_xe_may_2025.Application.Services
 {
@@ -40,6 +41,12 @@ namespace Quan_ly_ban_xe_may_2025.Application.Services
 		public decimal CalcDonGiaBan(decimal donGiaNhap)
 		{
 			return Math.Round(donGiaNhap * 1.1m, 0);
+		}
+		// Lookup table fetch for ComboBox
+		public System.Data.DataTable GetLookup(string tableName)
+		{
+			string sql = $"SELECT * FROM {tableName}";
+			return DataAccessHelper.GetDataToTable(sql);
 		}
 	}
 }

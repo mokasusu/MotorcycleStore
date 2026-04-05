@@ -7,6 +7,8 @@ namespace Quan_ly_ban_xe_may_2025.Application.Services
     {
         private readonly ChiTietHDBRepo _repo = new ChiTietHDBRepo();
         public int Insert(ChiTietHDB ct) => _repo.Insert(ct);
-        // Add more methods if needed
+        public List<ChiTietHDB> GetByMaHDB(string maHDB) => _repo.GetByMaHDB(maHDB);
+        public int Delete(string maHDB, string maHang) => _repo.Delete(maHDB, maHang);
+        public int DeleteByMaHDB(string maHDB) => _repo.DeleteByMaHDB(maHDB);
     }
 }
